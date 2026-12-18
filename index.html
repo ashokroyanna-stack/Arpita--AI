@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arpita AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#10131c;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:22px;background:#191e2b;
+ display:flex;align-items:center;gap:12px;
+ border-bottom:1px solid #30384a;
+}
+.logo{
+ background:#527cff;border-radius:14px;
+ padding:12px;font-size:25px;
+}
+header h2{margin:0}
+header small{color:#aab4c9}
+main{max-width:700px;margin:auto;padding:20px}
+.welcome{text-align:center;padding:35px 5px}
+.welcome h1{font-size:32px}
+.welcome p{color:#aab4c9}
+#chat{
+ min-height:280px;
+ padding:12px 0;
+}
+.msg{
+ padding:13px 16px;margin:12px 0;
+ border-radius:15px;line-height:1.6;
+ max-width:90%;white-space:pre-wrap;
+}
+.bot{background:#202a40}
+.user{background:#345cc4;margin-left:auto}
+.controls{display:flex;gap:10px;margin:12px 0}
+select,input,button{
+ border:1px solid #39445c;
+ border-radius:12px;padding:13px;
+ background:#20283a;color:white;
+ font-size:15px;
+}
+select{flex:1}
+.inputbox{display:flex;gap:8px}
+input{flex:1;min-width:0}
+button{
+ background:#527cff;border:0;
+ cursor:pointer;font-weight:bold;
+}
+#send{padding:12px 18px}
+.note{text-align:center;color:#8994aa;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">✦</div>
+ <div>
+  <h2>Arpita AI</h2>
+  <small>Your Smart AI Assistant</small>
+ </div>
+</header>
+
+<main>
+ <section class="welcome">
+  <h1>স্বাগতম Arpita AI-তে!</h1>
+  <p>তোমার AI Assistant। কী জানতে চাও?</p>
+ </section>
+
+ <div class="controls">
+  <select id="language">
+   <option value="bn">বাংলা</option>
+   <option value="hi">हिन्दी</option>
+   <option value="en">English</option>
+  </select>
+  <select id="mode">
+   <option value="online">Online Mode</option>
+   <option value="offline">Offline Demo</option>
+  </select>
+ </div>
+
+ <div id="chat">
+  <div class="msg bot">
+   নমস্কার! আমি Arpita AI। তোমাকে কীভাবে সাহায্য করতে পারি?
+  </div>
+ </div>
+
+ <div class="inputbox">
+  <input id="question" placeholder="এখানে লিখুন...">
+  <button id="send" onclick="sendMessage()">Send</button>
+ </div>
+ <p class="note">Arpita AI • Version 1.0 • Demo Interface</p>
+</main>
+
+<script>
+function sendMessage(){
+ const input=document.getElementById("question");
+ const chat=document.getElementById("chat");
+ const question=input.value.trim();
+ if(!question)return;
+
+ const user=document.createElement("div");
+ user.className="msg user";
+ user.textContent=question;
+ chat.appendChild(user);
+
+ const answer=document.createElement("div");
+ answer.className="msg bot";
+ answer.textContent=
+ "তোমার মেসেজ গ্রহণ করেছি: "+question+
+ "\n\nএখনও AI API সংযুক্ত হয়নি। API Key যোগ হলে আসল AI উত্তর দিতে পারবে।";
+ chat.appendChild(answer);
+
+ input.value="";
+ chat.scrollIntoView({behavior:"smooth"});
+}
+document.getElementById("question")
+.addEventListener("keydown",function(e){
+ if(e.key==="Enter")sendMessage();
+});
+</script>
+
+</body>
+</html>
